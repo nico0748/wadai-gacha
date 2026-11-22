@@ -119,7 +119,7 @@ export function DeckEditor({ initial, submitLabel, onSubmit, onDelete, deleteLab
             className="field min-h-72 leading-relaxed"
             value={cardsText}
             onChange={(e) => setCardsText(e.target.value)}
-            placeholder={"最近ハマっていることは？\n子どもの頃の夢は？\n無人島に1つ持っていくなら？"}
+            placeholder={"最近夢中になっていることは？\n子どもの頃の夢は？\n無人島に1つ持っていくなら？"}
           />
           {tooLong > 0 ? (
             <span className="mt-2 block text-sm text-danger">

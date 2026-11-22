@@ -270,9 +270,9 @@ function Collecting({
           aria-labelledby="qr-heading"
         >
           <h1 id="qr-heading" className="font-display font-semibold tracking-[0.04em] text-[1.6rem] leading-tight">
-            QRを読み込んで、
+            QRコードを読み込んで、
             <br />
-            話題を投稿してね
+            話題をお寄せください
           </h1>
           {/* Smaller on short phones, so the code and the bottom bar fit too. */}
           <div className="mx-auto mt-6 w-[min(80vw,21rem)] [@media(max-height:759.98px)]:w-[min(64vw,17rem)]">
@@ -287,7 +287,7 @@ function Collecting({
           </p>
           {origin ? (
             <div className="mt-6 text-left">
-              <CopyField label="QRが読めない人には、このURLを送る" value={joinUrl} />
+              <CopyField label="QRコードが読めない方には、このURLを" value={joinUrl} />
             </div>
           ) : null}
         </section>
@@ -302,7 +302,7 @@ function Collecting({
               <TopicComposer code={view.room.code} token={token} topics={view.myTopics} onChange={refresh} compact />
             ) : (
               <button type="button" className="btn-quiet w-full sm:w-auto" onClick={() => setComposing(true)}>
-                自分も話題を出す
+                自分の話題も加える
               </button>
             )}
           </div>
@@ -334,7 +334,7 @@ function Collecting({
         </div>
         {confirming ? (
           <>
-            <p className="text-center text-sm font-bold">締め切ると、もう投稿できなくなります。始めますか？</p>
+            <p className="text-center text-sm font-bold">受付を締めると、これ以上は投稿できません。始めますか？</p>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" className="btn-quiet" onClick={() => setConfirming(false)} disabled={busy}>
                 もう少し待つ
@@ -352,7 +352,7 @@ function Collecting({
               onClick={() => setConfirming(true)}
               disabled={topics === 0}
             >
-              締め切ってめくり始める
+              受付を締めて、めくり始める
             </button>
             {topics === 0 ? <p className="text-center text-xs text-text-dim">話題が1件以上集まると始められます</p> : null}
           </>
@@ -475,7 +475,7 @@ function Drawing({
       </p>
       <CardStage
         theme={ROOM_THEME}
-        deckTitle="みんなの話題"
+        deckTitle="テーブルの話題"
         remaining={left}
         onDraw={draw}
         canDraw={!ended}
@@ -484,10 +484,10 @@ function Drawing({
           <div className="flex w-full flex-col items-center gap-3 text-center">
             <p className="font-bold">{why}</p>
             <p className="jp-wrap text-sm text-text-dim">
-              <Phrase text="合図をすると、みんなのスマホで一覧が一斉に開きます。" />
+              <Phrase text="合図とともに、全員のスマホで一覧がひらきます。" />
             </p>
             <button type="button" className="btn-primary w-full" disabled={busy} onClick={() => run("reveal")}>
-              {busy ? "合図を送っています…" : "せーので公開"}
+              {busy ? "合図を送っています…" : "一覧を一斉にひらく"}
             </button>
             {error ? (
               <p role="alert" className="text-sm font-bold text-danger">
@@ -512,13 +512,13 @@ function Drawing({
 
       {confirmEnd && !ended ? (
         <BottomBar className="short-landscape:left-1/2 short-landscape:rounded-tl-card short-landscape:border-l">
-          <p className="text-center text-sm font-bold">ここで終わりにして、せーので一覧を公開しますか？</p>
+          <p className="text-center text-sm font-bold">ここで終えて、一覧を一斉にひらきますか？</p>
           <div className="grid grid-cols-[auto_1fr] gap-2">
             <button type="button" className="btn-quiet" onClick={() => setConfirmEnd(false)} disabled={busy}>
               続ける
             </button>
             <button type="button" className="btn-primary px-4" onClick={() => run("end")} disabled={busy}>
-              {busy ? "合図を送っています…" : "終了してせーので公開"}
+              {busy ? "合図を送っています…" : "終えて、一覧をひらく"}
             </button>
           </div>
           {error ? (
@@ -579,17 +579,17 @@ function Results({
 
   return (
     <div className="mx-auto w-full max-w-xl">
-      <h1 className="font-display font-semibold tracking-[0.04em] text-[clamp(1.7rem,7vw,2.3rem)] leading-tight">ぜんぶオープン！</h1>
+      <h1 className="font-display font-semibold tracking-[0.04em] text-[clamp(1.7rem,7vw,2.3rem)] leading-tight">すべての話題をひらきました</h1>
       <p className="jp-wrap mt-2 text-text-dim">
-        <Phrase text="集まった話題を全部公開しました。参加者のスマホにも同じ一覧が表示されています。" />
+        <Phrase text="集まった話題をすべて公開しました。参加者のスマホにも、同じ一覧が届いています。" />
       </p>
 
       {mode === "choose" ? (
         <section className="mt-8 grid gap-3 rounded-card border border-lamp/40 bg-lamp/5 p-5" aria-labelledby="answers-heading">
           <h2 id="answers-heading" className="font-display font-semibold tracking-[0.06em]">
-            誰が書いたかは、まだ秘密です
+            誰が書いたかは、まだ伏せてあります
           </h2>
-          <p className="text-sm text-text-dim">みんなで当ててから名前を出すか、すぐに全部見せるかを選べます。</p>
+          <p className="text-sm text-text-dim">皆で当ててから明かすか、すぐにすべて明かすかを選べます。</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <button
               type="button"
@@ -602,7 +602,7 @@ function Results({
               誰が書いたか当てる
             </button>
             <button type="button" className="btn-quiet" onClick={() => showUpTo(total)} disabled={busy}>
-              名前を全部見せる
+              名前をすべて明かす
             </button>
           </div>
           {errorLine}
@@ -639,10 +639,10 @@ function Results({
             <ShareListButton items={items} />
             <MakeDeckButton items={items} />
           </div>
-          <p className="mt-2 text-sm text-text-dim">デッキには名前を入れません。作るボタンを押すまで保存されません。</p>
+          <p className="mt-2 text-sm text-text-dim">デッキに名前は残りません。「デッキを作る」を押すまで保存されません。</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/room/new" className="btn-primary">
-              もう1回ルームを作る
+              新しいルームを作る
             </Link>
             <Link href="/" className="btn-quiet">
               トップへ
@@ -654,7 +654,7 @@ function Results({
   );
 }
 
-/** 答え合わせ on the host's phone: one topic at a time on its card, everyone guesses, then 答えを見る. */
+/** 答え合わせ on the host's phone: one topic at a time on its card, everyone guesses, then 名前を明かす. */
 function Guess({
   items,
   cursor,
@@ -681,7 +681,7 @@ function Guess({
   return (
     <section className="mt-8 grid justify-items-center gap-5 text-center" aria-labelledby="guess-heading">
       <h2 id="guess-heading" className="text-sm font-bold text-text-dim tabular-nums">
-        誰が書いたか当てよう（{cursor + 1} / {items.length}）
+        書いた人を当てる（{cursor + 1} / {items.length}）
       </h2>
       <motion.div
         key={item.id}
@@ -689,7 +689,7 @@ function Guess({
         animate={{ opacity: 1, y: 0, rotate: 0 }}
         className="relative aspect-[5/7] w-[min(62vw,15rem)] rounded-card shadow-[0_24px_48px_-20px_rgb(0_0_0/0.85)] [@media(max-height:719.98px)]:w-[min(50vw,12rem)]"
       >
-        <CardFront text={item.text} deckTitle="みんなの話題" order={item.order} rare={item.rare} />
+        <CardFront text={item.text} deckTitle="テーブルの話題" order={item.order} rare={item.rare} />
       </motion.div>
       <div aria-live="polite">
         <p className="text-sm text-text-dim">書いたのは</p>
@@ -710,12 +710,12 @@ function Guess({
           </button>
         ) : (
           <button type="button" className="btn-primary min-h-14 text-[1.05rem]" onClick={onAnswer} disabled={busy}>
-            答えを見る
+            名前を明かす
           </button>
         )}
         {shown < items.length ? (
           <button type="button" className="btn-ghost text-sm" onClick={onShowAll} disabled={busy}>
-            残りを全部見せる
+            残りをすべて明かす
           </button>
         ) : null}
         {error}

@@ -6,13 +6,13 @@ import { CardBack } from "../GachaCard";
 import { Phrase } from "../Phrase";
 
 export function RoomRules({ room }: { room: RoomSummary }) {
-  const end = room.endMode === "count" ? `${room.drawLimit}回めくったら終了` : "全部めくり終わるまで";
+  const end = room.endMode === "count" ? `${room.drawLimit}回めくったら終了` : "すべてめくり終えるまで";
   const names =
     room.nameMode === "named"
       ? "終了後に答え合わせ"
       : room.nameMode === "none"
         ? "ニックネームなし"
-        : "投稿者は最後まで秘密";
+        : "投稿者は最後まで伏せる";
   return (
     <ul className="flex flex-wrap gap-2 text-sm" aria-label="このルームのルール">
       {[end, names].map((r) => (
@@ -62,7 +62,7 @@ export function BottomBar({ children, className = "" }: { children: React.ReactN
 
 export function DrawnBadge() {
   return (
-    <span className="shrink-0 rounded-full bg-lamp/20 px-2.5 py-0.5 text-xs font-bold tracking-[0.08em] text-lamp">めくられた！</span>
+    <span className="shrink-0 rounded-full bg-lamp/20 px-2.5 py-0.5 text-xs font-bold tracking-[0.08em] text-lamp">めくられました</span>
   );
 }
 

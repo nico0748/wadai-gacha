@@ -28,7 +28,7 @@ export default function Home() {
             話そう。
           </h1>
           <p className="jp-wrap mt-5 max-w-[30em] text-[0.95rem] leading-[1.95] tracking-[0.04em] text-text-dim">
-            <Phrase text="みんなで話題を出し合って、テーブルに置いたスマホでカードを一枚ずつめくります。何が出るかは、めくってのお楽しみ。" />
+            <Phrase text="話題を持ち寄って、テーブルに置いたスマホでカードを一枚ずつめくります。何が出るかは、めくるまでわかりません。" />
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:max-w-sm">
@@ -79,13 +79,13 @@ export default function Home() {
 
         <section className="lg:col-span-2" aria-labelledby="how">
           <h2 id="how" className="font-display text-lg font-semibold tracking-[0.08em]">
-            ルームの遊び方
+            ルームの使い方
           </h2>
           <ol className="mt-4 grid border-t border-line/70 sm:grid-cols-3 sm:gap-8 sm:border-t-0">
             {[
               ["ホストがルームを作る", "テーブルに置いたスマホにQRコードが出ます。"],
-              ["みんなが話題を投稿する", "QRを読み込んで、聞いてみたいことを何件でも。誰が何を書いたかは秘密です。"],
-              ["カードをめくって話す", "ホストのスマホで1枚ずつめくって、出た話題でトーク。終わったら全員のスマホに一覧が届きます。"],
+              ["参加者が話題を寄せる", "QRコードを読み込んで、聞いてみたいことをいくつでも。誰が書いたかは伏せられます。"],
+              ["カードをめくって語らう", "ホストのスマホで1枚ずつめくり、出た話題で話します。終わると、全員のスマホに一覧が届きます。"],
             ].map(([title, body], i) => (
               <li key={title} className="flex gap-5 border-b border-line/70 py-5 sm:border-t sm:border-b-0">
                 <span className="w-8 shrink-0 font-latin text-[2.4rem] leading-none font-medium text-lamp italic" aria-hidden="true">

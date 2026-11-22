@@ -97,14 +97,14 @@ export function NewRoomForm() {
   return (
     <form onSubmit={submit} className="grid gap-9">
       <fieldset className="grid gap-3">
-        <legend className="mb-3 text-lg font-display font-semibold tracking-[0.06em]">いつ終わる？</legend>
+        <legend className="mb-3 text-lg font-display font-semibold tracking-[0.06em]">終わり方</legend>
         <Choice
           name="endMode"
           value="all"
           current={endMode}
           onChange={setEndMode}
-          title="全部めくり終わるまで"
-          body="集まった話題を最後の1枚まで。途中でホストが終了することもできます。"
+          title="すべてめくり終えるまで"
+          body="集まった話題を、最後の1枚まで。途中で終えることもできます。"
         />
         <Choice
           name="endMode"
@@ -131,13 +131,13 @@ export function NewRoomForm() {
       </fieldset>
 
       <fieldset className="grid gap-3">
-        <legend className="mb-3 text-lg font-display font-semibold tracking-[0.06em]">誰が書いたか、見せる？</legend>
+        <legend className="mb-3 text-lg font-display font-semibold tracking-[0.06em]">投稿者の名前</legend>
         <Choice
           name="nameMode"
           value="anonymous"
           current={nameMode}
           onChange={setNameMode}
-          title="最後まで秘密にする"
+          title="最後まで伏せる"
           body="参加するときにニックネームは入れますが、終了後の一覧にも名前は出ません。"
         />
         <Choice
@@ -146,7 +146,7 @@ export function NewRoomForm() {
           current={nameMode}
           onChange={setNameMode}
           title="終了後に名前を公開する"
-          body="一覧で「この話題を書いたのは誰か」がわかります。答え合わせで盛り上がりたいときに。"
+          body="終わったあと、どの話題を誰が書いたかを明かせます。答え合わせを楽しみたいときに。"
         />
         <Choice
           name="nameMode"

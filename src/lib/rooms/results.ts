@@ -23,7 +23,7 @@ export function makeDeckDraft(items: RevealItem[], today: Date): DeckDraft {
   const all = [...drawn, ...undrawn].map((i) => i.text);
   const cards = all.slice(0, LIMITS.deckCardsMax);
   return {
-    title: `${today.getMonth() + 1}/${today.getDate()}のみんなの話題`,
+    title: `${today.getMonth() + 1}/${today.getDate()}の話題`,
     cards,
     ...(all.length > cards.length ? { omitted: all.length - cards.length } : {}),
   };
@@ -53,7 +53,7 @@ export function revealShareText(items: RevealItem[], siteUrl: string): string {
     drawn.forEach((i, n) => lines.push(`${n + 1}. ${i.text}`));
   }
   if (undrawn.length > 0) {
-    lines.push("", "出番がなかった話題");
+    lines.push("", "めくられなかった話題");
     undrawn.forEach((i) => lines.push(`・${i.text}`));
   }
   lines.push("", siteUrl);

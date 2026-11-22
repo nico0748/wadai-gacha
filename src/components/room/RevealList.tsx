@@ -63,10 +63,10 @@ export function RevealList({
     <div className="grid gap-12">
       <section aria-labelledby="reveal-undrawn" hidden={undrawn.length === 0}>
         <h2 id="reveal-undrawn" className="flex items-baseline justify-between text-lg font-display font-semibold tracking-[0.06em]">
-          <span>出番がなかった話題</span>
+          <span>めくられなかった話題</span>
           <span className="text-sm font-bold text-text-dim tabular-nums">{undrawn.length}件</span>
         </h2>
-        <p className="mt-1 text-sm text-text-dim">めくられなかった話題は、ここで初めて公開されます。</p>
+        <p className="mt-1 text-sm text-text-dim">山札に残っていた話題は、ここで初めて公開されます。</p>
         <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {undrawn.map((item, i) => {
             const delay = FLIP_START + Math.min(i, FLIP_STAGGER_MAX) * FLIP_GAP;
@@ -175,7 +175,7 @@ function Author({ name, onPaper }: { name: string | null; onPaper: boolean }) {
         {name ?? (
           <>
             <span aria-hidden="true">？</span>
-            <span className="sr-only">まだ秘密</span>
+            <span className="sr-only">まだ伏せてあります</span>
           </>
         )}
       </motion.span>

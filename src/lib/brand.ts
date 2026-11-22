@@ -7,7 +7,7 @@ export const BRAND = {
   /** The reading, set in mincho beside or under the Latin name. */
   kana: "めくり",
   tagline: "めくるたび、話がほどける。",
-  description: "みんなで話題を出し合って、一枚ずつめくって話す。飲み会や雑談のテーブルに。",
+  description: "話題を持ち寄って、一枚ずつめくって話す。飲み会や雑談のテーブルに。",
   /** The page background, for the browser's theme colour. */
   themeColor: "#0f1218",
 } as const;

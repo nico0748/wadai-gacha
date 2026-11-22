@@ -8,7 +8,7 @@ import type { OwnTopic } from "@/lib/rooms/types";
 import { Phrase } from "../Phrase";
 import { DrawnBadge } from "./bits";
 
-const IDEAS = ["最近ハマっていることは？", "子どもの頃の夢は？", "人生で一番おいしかったもの", "最近買ってよかったもの"];
+const IDEAS = ["最近夢中になっていることは？", "子どもの頃の夢は？", "人生で一番おいしかったもの", "最近買ってよかったもの"];
 
 export function TopicComposer({
   code,
@@ -64,7 +64,7 @@ export function TopicComposer({
     <div className="grid gap-5">
       <form onSubmit={submit} className="grid gap-2">
         <label htmlFor="topic-input" className={compact ? "label" : "font-bold"}>
-          {compact ? "あなたも話題を出す" : "みんなに聞いてみたいことは？"}
+          {compact ? "あなたの話題も加える" : "皆に聞いてみたいこと"}
         </label>
         <div className="flex gap-2">
           <input
@@ -84,7 +84,7 @@ export function TopicComposer({
           </button>
         </div>
         <div className="flex justify-between text-xs text-text-dim">
-          <span>{atLimit ? `投稿は1人${LIMITS.topicsPerParticipant}件までです` : "何件でも投稿できます"}</span>
+          <span>{atLimit ? `投稿は1人${LIMITS.topicsPerParticipant}件までです` : "いくつでも投稿できます"}</span>
           <span className={`tabular-nums ${length > LIMITS.topicMax ? "font-bold text-danger" : ""}`}>
             {length}/{LIMITS.topicMax}
           </span>
