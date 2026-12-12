@@ -6,13 +6,13 @@ import { CardBack } from "../GachaCard";
 import { Phrase } from "../Phrase";
 
 export function RoomRules({ room }: { room: RoomSummary }) {
-  const end = room.endMode === "count" ? `${room.drawLimit}回めくったら終了` : "全部めくり終わるまで";
+  const end = room.endMode === "count" ? `${room.drawLimit}回めくったら終了` : "すべてめくり終えるまで";
   const names =
     room.nameMode === "named"
       ? "終了後に答え合わせ"
       : room.nameMode === "none"
         ? "ニックネームなし"
-        : "投稿者は最後まで秘密";
+        : "投稿者は最後まで伏せる";
   return (
     <ul className="flex flex-wrap gap-2 text-sm" aria-label="このルームのルール">
       {[end, names].map((r) => (
@@ -38,7 +38,7 @@ export function Notice({
 }) {
   return (
     <div className="mx-auto max-w-md py-16 text-center">
-      <h1 className="font-display text-2xl">{title}</h1>
+      <h1 className="font-display font-semibold tracking-[0.04em] text-2xl">{title}</h1>
       <p className="mt-3 text-text-dim">{body}</p>
       {children ? <div className="mt-8 flex justify-center gap-3">{children}</div> : null}
       {footer ? <div className="mt-12 border-t border-line/70 pt-8 text-left">{footer}</div> : null}
@@ -62,7 +62,7 @@ export function BottomBar({ children, className = "" }: { children: React.ReactN
 
 export function DrawnBadge() {
   return (
-    <span className="shrink-0 rounded-full bg-lamp/20 px-2.5 py-0.5 text-xs font-black text-lamp">めくられた！</span>
+    <span className="shrink-0 rounded-full bg-lamp/20 px-2.5 py-0.5 text-xs font-bold tracking-[0.08em] text-lamp">めくられました</span>
   );
 }
 

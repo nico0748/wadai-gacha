@@ -589,7 +589,7 @@ describe("results to keep", () => {
   it("drafts a deck with drawn topics first, no names, at most the deck limit", () => {
     const undrawn = Array.from({ length: 250 }, (_, i) => item(`u${i}`, null));
     const draft = makeDeckDraft([item("two", 2), item("one", 1, "ケン"), ...undrawn], new Date(2026, 10, 9));
-    expect(draft.title).toBe("11/9のみんなの話題");
+    expect(draft.title).toBe("11/9の話題");
     expect(draft.cards).toHaveLength(200);
     expect(draft.cards.slice(0, 3)).toEqual(["one", "two", "u0"]);
     expect(draft.omitted).toBe(52);
@@ -608,13 +608,13 @@ describe("results to keep", () => {
   it("writes the list to share: numbered drawn topics, then the rest, then the site", () => {
     const text = revealShareText([item("A", 1, "ケン"), item("B", 2), item("C", null, "ニコ")], "https://example.com/");
     expect(text.split("\n")).toEqual([
-      "めくトークで集まった話題",
+      "MEKURIで集まった話題",
       "",
       "めくった話題",
       "1. A",
       "2. B",
       "",
-      "出番がなかった話題",
+      "めくられなかった話題",
       "・C",
       "",
       "https://example.com/",

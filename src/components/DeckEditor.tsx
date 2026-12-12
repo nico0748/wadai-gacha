@@ -119,7 +119,7 @@ export function DeckEditor({ initial, submitLabel, onSubmit, onDelete, deleteLab
             className="field min-h-72 leading-relaxed"
             value={cardsText}
             onChange={(e) => setCardsText(e.target.value)}
-            placeholder={"最近ハマっていることは？\n子どもの頃の夢は？\n無人島に1つ持っていくなら？"}
+            placeholder={"最近夢中になっていることは？\n子どもの頃の夢は？\n無人島に1つ持っていくなら？"}
           />
           {tooLong > 0 ? (
             <span className="mt-2 block text-sm text-danger">
@@ -178,7 +178,7 @@ function Preview({ theme, title, sample, stacked = false }: { theme: DeckTheme; 
           <CardBack theme={theme} label={title.trim() || "デッキ名"} />
         </div>
         <div className={`relative aspect-[5/7] ${stacked ? "w-full" : "w-[min(40vw,9.5rem)] rotate-3"} ${shadow}`}>
-          <CardFront theme={theme} text={sample ?? "1枚目のカードがここに表示されます"} deckTitle={title.trim() || "デッキ名"} order={1} />
+          <CardFront text={sample ?? "1枚目のカードがここに表示されます"} deckTitle={title.trim() || "デッキ名"} order={1} />
         </div>
       </div>
     </div>
