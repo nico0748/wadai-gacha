@@ -28,7 +28,7 @@ describe("decks", () => {
     const list = await listPublicDecks(db);
     expect(list.slice(0, 3).map((d) => d.id)).toEqual(["game", "engineer", "zatsudan"]);
     expect(list.at(-1)).toMatchObject({ id, source: "official", cardCount: 2 });
-    expect((await getPublicDeck(db, "engineer"))?.cards).toHaveLength(30);
+    expect((await getPublicDeck(db, "engineer"))?.cards.length).toBeGreaterThanOrEqual(1000);
     expect((await getPublicDeck(db, id))?.cards).toEqual(["推しは？", "沼に落ちた瞬間"]);
     expect(await getPublicDeck(db, "missing")).toBeNull();
   });
